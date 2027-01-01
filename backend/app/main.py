@@ -19,6 +19,8 @@ from fastapi.middleware.cors import CORSMiddleware
 from app.core.config import settings
 from app.core.logging import setup_logging
 from app.infrastructure.database.session import close_db, init_db
+from app.presentation.exception_handlers.handlers import register_exception_handlers
+from app.presentation.api.v1.routers.offers import router as offers_router
 
 # ── Logger de ce module ───────────────────────────────────────────────────────
 logger = logging.getLogger(__name__)
@@ -84,11 +86,12 @@ def create_app() -> FastAPI:
         allow_headers=["*"],
     )
 
+    # ── Exception handlers ────────────────────────────────────────────────────
+    # Traduit les exceptions domaine en réponses HTTP JSON structurées.
+    register_exception_handlers(app)
+
     # ── Routers ───────────────────────────────────────────────────────────────
-    # Les routers métier seront enregistrés ici au fil des phases.
-    # Exemple (Phase 5) :
-    #   from app.presentation.api.v1.routers.offers import router as offers_router
-    #   app.include_router(offers_router, prefix="/api/v1")
+    app.include_router(offers_router, prefix="/api/v1")
 
     return app
 
