@@ -18,6 +18,7 @@ from fastapi.middleware.cors import CORSMiddleware
 
 from app.core.config import settings
 from app.core.logging import setup_logging
+from app.infrastructure.database.session import close_db, init_db
 
 # ── Logger de ce module ───────────────────────────────────────────────────────
 logger = logging.getLogger(__name__)
@@ -41,8 +42,10 @@ async def lifespan(app: FastAPI) -> AsyncGenerator[None, None]:
         settings.app_debug,
         settings.llm_provider,
     )
+    await init_db()
     yield
     # ── Arrêt ─────────────────────────────────────────────────────────────────
+    await close_db()
     logger.info("Copilot Pro backend arrêté.")
 
 
