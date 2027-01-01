@@ -1,0 +1,168 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+@custom-variant dark (&:is(.dark *));
+@theme inline {
+  --font-sans: "Inter", sans-serif;
+  --font-heading: "Manrope", sans-serif;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--foreground);
+  --color-popover: var(--card);
+  --color-popover-foreground: var(--foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--forest);
+  --color-muted: var(--secondary);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--mint);
+  --color-accent-foreground: var(--forest);
+  --color-border: var(--border);
+  --color-input: var(--border);
+  --color-ring: var(--primary);
+  --color-destructive: var(--terracotta);
+  --color-destructive-foreground: var(--card);
+  --color-forest: var(--forest);
+  --color-mint: var(--mint);
+  --color-sage: var(--sage);
+  --color-sand: var(--sand);
+  --color-terracotta: var(--terracotta);
+  --color-amber: var(--amber);
+  --color-warning-bg: var(--warning-bg);
+  --color-warning-text: var(--warning-text);
+  --radius-sm: 6px;
+  --radius-md: 9px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --radius-2xl: 20px;
+}
+:root {
+  --background: oklch(0.973 0.009 90);
+  --foreground: oklch(0.309 0.02 163);
+  --card: oklch(1 0 0);
+  --forest: oklch(0.331 0.045 175);
+  --primary: oklch(0.508 0.088 168);
+  --primary-foreground: oklch(1 0 0);
+  --secondary: oklch(0.97 0.008 100);
+  --mint: oklch(0.952 0.017 150);
+  --sage: oklch(0.795 0.043 150);
+  --sand: oklch(0.929 0.018 88);
+  --muted-foreground: oklch(0.54 0.021 163);
+  --border: oklch(0.917 0.01 110);
+  --terracotta: oklch(0.665 0.117 42);
+  --amber: oklch(0.742 0.118 80);
+  --warning-bg: oklch(0.966 0.034 84);
+  --warning-text: oklch(0.488 0.079 73);
+  --radius: 12px;
+}
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+  body {
+    margin: 0;
+    background: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    font-size: 14px;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-heading);
+  }
+  button,
+  a,
+  input,
+  textarea {
+    -webkit-tap-highlight-color: transparent;
+  }
+  button {
+    cursor: pointer;
+  }
+  button:disabled {
+    cursor: not-allowed;
+  }
+  :focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 4px;
+  }
+  ::selection {
+    background: var(--sage);
+    color: var(--forest);
+  }
+}
+@utility panel {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+}
+@utility field {
+  width: 100%;
+  min-height: 45px;
+  padding: 11px 13px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--card);
+  color: var(--foreground);
+  font-size: 13px;
+  transition: border-color 0.2s;
+  &:focus {
+    border-color: var(--primary);
+    outline: 2px solid color-mix(in oklab, var(--primary) 12%, transparent);
+    outline-offset: 1px;
+  }
+  &::placeholder {
+    color: var(--muted-foreground);
+    opacity: 0.75;
+  }
+}
+@utility eyebrow {
+  font-size: 10px;
+  letter-spacing: 1.7px;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+@utility arabic {
+  font-family: "Noto Sans Arabic", sans-serif;
+  line-height: 2;
+}
+@utility page-enter {
+  animation: page-in 0.35s ease-out;
+}
+@keyframes page-in {
+  from {
+    opacity: 0;
+    transform: translateY(7px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes breathe {
+  0%,
+  100% {
+    opacity: 0.45;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+.compact-mode .offer-row {
+  padding-top: 11px;
+  padding-bottom: 11px;
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
