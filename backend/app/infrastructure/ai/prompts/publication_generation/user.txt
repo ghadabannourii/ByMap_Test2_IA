@@ -1,0 +1,13 @@
+Boutique : {business_name}
+Ville : {city}
+
+Informations de l'offre structurée :
+- Titre : {title}
+- Produits : {products}
+- Prix : {price}
+- Réduction : {discount}
+- Date début : {start_date}
+- Date fin : {end_date}
+- Conditions : {conditions}
+
+Rédige les trois publications promotionnelles au format JSON défini dans les instructions système.

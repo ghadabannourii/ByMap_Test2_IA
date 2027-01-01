@@ -42,11 +42,11 @@ class Settings(BaseSettings):
     database_url: str = "sqlite+aiosqlite:///./copilot_pro.db"
 
     # ── Fournisseur LLM ───────────────────────────────────────────────────────
-    llm_provider: Literal["groq", "ollama"] = "groq"
+    llm_provider: Literal["groq", "ollama", "stub"] = "groq"
 
     # ── Groq ──────────────────────────────────────────────────────────────────
     groq_api_key: str = ""
-    groq_model: str = "llama-3.3-70b-versatile"
+    groq_model: str = "qwen/qwen3.8-27b"
     groq_timeout: int = 30
 
     # ── Ollama ────────────────────────────────────────────────────────────────

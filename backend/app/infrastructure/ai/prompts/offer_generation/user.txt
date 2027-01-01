@@ -1,0 +1,8 @@
+Boutique : {business_name}
+Catégorie : {category}
+Ville : {city}
+
+Description de l'offre :
+{description}
+
+Extrais les informations de cette offre au format JSON strict défini dans les instructions système.

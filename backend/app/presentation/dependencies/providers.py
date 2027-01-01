@@ -66,19 +66,33 @@ OfferRepoDep = Annotated[SQLAlchemyOfferRepository, Depends(get_offer_repository
 # ── LLM Provider ──────────────────────────────────────────────────────────────
 
 
-def get_llm_provider():
+def get_llm_provider() -> "ILLMProvider":
     """
-    Sélectionne et instancie le provider LLM selon la configuration.
+    Sélectionne et instancie le provider LLM selon LLM_PROVIDER dans .env.
 
-    En Phase 5, on retourne un provider stub (sans appel réseau réel)
-    pour permettre le test des endpoints. Les vrais providers Groq et Ollama
-    seront implémentés en Phase 7.
+    Valeurs possibles :
+        groq   → GroqProvider  (API cloud, nécessite GROQ_API_KEY)
+        ollama → OllamaProvider (inférence locale, nécessite Ollama installé)
+        stub   → StubLLMProvider (sans appel réseau, pour les tests)
 
-    Cela respecte le principe Open/Closed : les routes ne changeront pas
-    quand on remplacera le stub par le vrai provider.
+    Le use case ne sait jamais quel provider est actif.
     """
-    from app.infrastructure.ai.providers.stub_provider import StubLLMProvider
-    return StubLLMProvider()
+    from app.application.interfaces.llm_provider import ILLMProvider
+    # Import dynamique de settings pour permettre le remplacement en test
+    from app.core.config import settings as current_settings
+
+    provider = current_settings.llm_provider.lower()
+
+    if provider == "groq":
+        from app.infrastructure.ai.providers.groq_provider import GroqProvider
+        return GroqProvider()
+    elif provider == "ollama":
+        from app.infrastructure.ai.providers.ollama_provider import OllamaProvider
+        return OllamaProvider()
+    else:
+        # "stub" ou toute valeur inconnue → stub (safe par défaut)
+        from app.infrastructure.ai.providers.stub_provider import StubLLMProvider
+        return StubLLMProvider()
 
 
 LLMProviderDep = Annotated[object, Depends(get_llm_provider)]
