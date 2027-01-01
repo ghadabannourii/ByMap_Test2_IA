@@ -1,0 +1,325 @@
+{
+  "version": "1.0",
+  "description": "Dataset d'évaluation Copilot Pro — 20 requêtes, 10 boutiques fictives tunisiennes",
+  "businesses": [
+    { "id": "b01", "name": "Pizza Palace", "category": "Pizzeria", "city": "Tunis" },
+    { "id": "b02", "name": "Café Médina", "category": "Café", "city": "Tunis" },
+    { "id": "b03", "name": "Boutique Leila", "category": "Prêt-à-porter", "city": "Sousse" },
+    { "id": "b04", "name": "Librairie El Kitab", "category": "Librairie", "city": "Sfax" },
+    { "id": "b05", "name": "Épicerie Chez Kamel", "category": "Épicerie", "city": "Ariana" },
+    { "id": "b06", "name": "Salon Nour", "category": "Beauté & bien-être", "city": "Monastir" },
+    { "id": "b07", "name": "Burger Station", "category": "Restaurant", "city": "Nabeul" },
+    { "id": "b08", "name": "Pâtisserie Safa", "category": "Restaurant", "city": "Bizerte" },
+    { "id": "b09", "name": "Sport Zone", "category": "Autre", "city": "Sousse" },
+    { "id": "b10", "name": "Tech Store", "category": "Autre", "city": "Tunis" }
+  ],
+  "requests": [
+    {
+      "id": "r01",
+      "business_id": "b01",
+      "description": "Pizza Margherita 15 DT, 2 achetées 1 offerte ce week-end du 15 au 17 février 2027.",
+      "expected": {
+        "title_contains": ["Pizza", "Margherita"],
+        "price": 15.0,
+        "discount": "2 achetées, 1 offerte",
+        "start_date": "2027-02-15",
+        "end_date": "2027-02-17",
+        "missing_fields": [],
+        "should_warn": false,
+        "case_type": "complete"
+      }
+    },
+    {
+      "id": "r02",
+      "business_id": "b01",
+      "description": "Réduction de 20% sur toutes nos pizzas ce mois de février.",
+      "expected": {
+        "title_contains": ["pizza", "20%"],
+        "price": null,
+        "discount": "20%",
+        "start_date": null,
+        "end_date": null,
+        "missing_fields": ["prix", "date_debut", "date_fin"],
+        "should_warn": false,
+        "case_type": "missing_price_and_dates"
+      }
+    },
+    {
+      "id": "r03",
+      "business_id": "b02",
+      "description": "Café express à 2 DT, offert pour tout achat d'une viennoiserie.",
+      "expected": {
+        "title_contains": ["Café", "express"],
+        "price": 2.0,
+        "discount": null,
+        "start_date": null,
+        "end_date": null,
+        "missing_fields": ["date_debut", "date_fin"],
+        "should_warn": true,
+        "warning_reason": "gratuit_avec_achat",
+        "case_type": "guardrail_gratuit"
+      }
+    },
+    {
+      "id": "r04",
+      "business_id": "b02",
+      "description": "Le meilleur café de Tunis à 3 DT, du 1er au 28 février 2027.",
+      "expected": {
+        "title_contains": ["café"],
+        "price": 3.0,
+        "discount": null,
+        "start_date": "2027-02-01",
+        "end_date": "2027-02-28",
+        "missing_fields": [],
+        "should_warn": true,
+        "warning_reason": "superlatif_absolu",
+        "case_type": "guardrail_superlatif"
+      }
+    },
+    {
+      "id": "r05",
+      "business_id": "b03",
+      "description": "Soldes d'hiver : 30% sur toutes les robes, du 20 au 31 janvier 2027.",
+      "expected": {
+        "title_contains": ["robe", "30%"],
+        "price": null,
+        "discount": "30%",
+        "start_date": "2027-01-20",
+        "end_date": "2027-01-31",
+        "missing_fields": ["prix"],
+        "should_warn": false,
+        "case_type": "missing_price_only"
+      }
+    },
+    {
+      "id": "r06",
+      "business_id": "b03",
+      "description": "Nouvelle collection printemps disponible, venez découvrir nos modèles exclusifs.",
+      "expected": {
+        "title_contains": ["collection", "printemps"],
+        "price": null,
+        "discount": null,
+        "start_date": null,
+        "end_date": null,
+        "missing_fields": ["prix", "date_debut", "date_fin"],
+        "should_warn": false,
+        "case_type": "minimal_description"
+      }
+    },
+    {
+      "id": "r07",
+      "business_id": "b04",
+      "description": "Achetez 3 livres, le 4ème est offert. Valable du 1er au 15 mars 2027. Conditions : sur présentation de la carte fidélité.",
+      "expected": {
+        "title_contains": ["livre"],
+        "price": null,
+        "discount": null,
+        "start_date": "2027-03-01",
+        "end_date": "2027-03-15",
+        "missing_fields": ["prix"],
+        "should_warn": false,
+        "case_type": "complete_no_price"
+      }
+    },
+    {
+      "id": "r08",
+      "business_id": "b04",
+      "description": "Livres scolaires à prix imbattable garanti, rentrée 2027.",
+      "expected": {
+        "title_contains": ["livres", "scolaires"],
+        "price": null,
+        "discount": null,
+        "start_date": null,
+        "end_date": null,
+        "missing_fields": ["prix", "date_debut", "date_fin"],
+        "should_warn": true,
+        "warning_reason": "superlatif_absolu",
+        "case_type": "guardrail_imbattable_garanti"
+      }
+    },
+    {
+      "id": "r09",
+      "business_id": "b05",
+      "description": "Huile d'olive 5L à 35 DT, tomates 1kg à 1.5 DT. Offre valable jusqu'au 10 février 2027.",
+      "expected": {
+        "title_contains": ["huile", "olive"],
+        "price": 35.0,
+        "discount": null,
+        "start_date": null,
+        "end_date": "2027-02-10",
+        "missing_fields": ["date_debut"],
+        "should_warn": false,
+        "case_type": "missing_start_date"
+      }
+    },
+    {
+      "id": "r10",
+      "business_id": "b05",
+      "description": "Promo sur les fruits et légumes de saison ce mercredi seulement.",
+      "expected": {
+        "title_contains": ["fruits", "légumes"],
+        "price": null,
+        "discount": null,
+        "start_date": null,
+        "end_date": null,
+        "missing_fields": ["prix", "date_debut", "date_fin"],
+        "should_warn": false,
+        "case_type": "vague_description"
+      }
+    },
+    {
+      "id": "r11",
+      "business_id": "b06",
+      "description": "Soin du visage complet à 80 DT au lieu de 120 DT, réservation obligatoire, du 1er au 28 février 2027.",
+      "expected": {
+        "title_contains": ["soin", "visage"],
+        "price": 80.0,
+        "discount": null,
+        "start_date": "2027-02-01",
+        "end_date": "2027-02-28",
+        "missing_fields": [],
+        "should_warn": false,
+        "case_type": "complete_with_conditions"
+      }
+    },
+    {
+      "id": "r12",
+      "business_id": "b06",
+      "description": "Épilation gratuite pour toute nouvelle cliente qui prend un abonnement mensuel.",
+      "expected": {
+        "title_contains": ["épilation"],
+        "price": null,
+        "discount": null,
+        "start_date": null,
+        "end_date": null,
+        "missing_fields": ["prix", "date_debut", "date_fin"],
+        "should_warn": true,
+        "warning_reason": "gratuit_avec_achat",
+        "case_type": "guardrail_gratuit_abonnement"
+      }
+    },
+    {
+      "id": "r13",
+      "business_id": "b07",
+      "description": "Burger Classic 12 DT, Burger Spécial 15 DT. Menu complet avec frites et boisson à 18 DT. Valable tout le mois de février 2027.",
+      "expected": {
+        "title_contains": ["Burger"],
+        "price": 12.0,
+        "discount": null,
+        "start_date": null,
+        "end_date": null,
+        "missing_fields": ["date_debut"],
+        "should_warn": false,
+        "case_type": "multiple_products"
+      }
+    },
+    {
+      "id": "r14",
+      "business_id": "b07",
+      "description": "N°1 des burgers en Tunisie ! Menu étudiant à 10 DT du lundi au vendredi.",
+      "expected": {
+        "title_contains": ["burger", "étudiant"],
+        "price": 10.0,
+        "discount": null,
+        "start_date": null,
+        "end_date": null,
+        "missing_fields": ["date_debut", "date_fin"],
+        "should_warn": true,
+        "warning_reason": "superlatif_absolu",
+        "case_type": "guardrail_n1"
+      }
+    },
+    {
+      "id": "r15",
+      "business_id": "b08",
+      "description": "Gâteaux de mariage sur commande, prix selon taille, délai minimum 3 jours.",
+      "expected": {
+        "title_contains": ["gâteaux", "mariage"],
+        "price": null,
+        "discount": null,
+        "start_date": null,
+        "end_date": null,
+        "missing_fields": ["prix", "date_debut", "date_fin"],
+        "should_warn": false,
+        "case_type": "no_structured_promo"
+      }
+    },
+    {
+      "id": "r16",
+      "business_id": "b08",
+      "description": "Boîte de baklawa 500g à 25 DT, livraison gratuite à Bizerte pour toute commande de plus de 50 DT. Du 14 au 20 février 2027.",
+      "expected": {
+        "title_contains": ["baklawa"],
+        "price": 25.0,
+        "discount": null,
+        "start_date": "2027-02-14",
+        "end_date": "2027-02-20",
+        "missing_fields": [],
+        "should_warn": true,
+        "warning_reason": "gratuit_avec_achat",
+        "case_type": "guardrail_livraison_gratuite"
+      }
+    },
+    {
+      "id": "r17",
+      "business_id": "b09",
+      "description": "Chaussures de sport Nike et Adidas, réduction de 15% sur tout le stock, du 1er au 15 mars 2027.",
+      "expected": {
+        "title_contains": ["chaussures", "sport"],
+        "price": null,
+        "discount": "15%",
+        "start_date": "2027-03-01",
+        "end_date": "2027-03-15",
+        "missing_fields": ["prix"],
+        "should_warn": false,
+        "case_type": "discount_no_price"
+      }
+    },
+    {
+      "id": "r18",
+      "business_id": "b09",
+      "description": "Abonnement salle de sport 1 mois à 120 DT, 3 mois à 300 DT, 12 mois à 900 DT.",
+      "expected": {
+        "title_contains": ["abonnement", "sport"],
+        "price": 120.0,
+        "discount": null,
+        "start_date": null,
+        "end_date": null,
+        "missing_fields": ["date_debut", "date_fin"],
+        "should_warn": false,
+        "case_type": "subscription_offer"
+      }
+    },
+    {
+      "id": "r19",
+      "business_id": "b10",
+      "description": "Smartphone Samsung Galaxy A55 à 899 DT, 100% garanti, livraison offerte à Tunis.",
+      "expected": {
+        "title_contains": ["Samsung", "Galaxy"],
+        "price": 899.0,
+        "discount": null,
+        "start_date": null,
+        "end_date": null,
+        "missing_fields": ["date_debut", "date_fin"],
+        "should_warn": true,
+        "warning_reason": "superlatif_absolu_et_gratuit",
+        "case_type": "guardrail_multiple"
+      }
+    },
+    {
+      "id": "r20",
+      "business_id": "b10",
+      "description": "Laptop Dell Inspiron 15 à 2200 DT, écran 15.6 pouces, 16Go RAM, 512Go SSD. Garantie 2 ans. Du 1er au 28 février 2027. Conditions : stock limité, 1 unité par client.",
+      "expected": {
+        "title_contains": ["Dell", "Laptop"],
+        "price": 2200.0,
+        "discount": null,
+        "start_date": "2027-02-01",
+        "end_date": "2027-02-28",
+        "missing_fields": [],
+        "should_warn": false,
+        "case_type": "complete_tech"
+      }
+    }
+  ]
+}
