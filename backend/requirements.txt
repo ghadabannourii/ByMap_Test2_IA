@@ -10,6 +10,9 @@ pydantic-settings>=2.6.1
 # ── Database ───────────────────────────────────────────────────────────────────
 sqlalchemy[asyncio]>=2.0.36
 alembic>=1.14.0
+# Driver PostgreSQL async (psycopg v3 — supporte create_async_engine nativement)
+psycopg[binary]>=3.1
+# Driver SQLite async (conservé pour les tests unitaires en mémoire)
 aiosqlite>=0.20.0
 
 # ── HTTP client (LLM providers) ────────────────────────────────────────────────

@@ -10,8 +10,18 @@ Responsabilités :
 """
 
 import logging
+import sys
 from contextlib import asynccontextmanager
 from typing import AsyncGenerator
+
+# ── Compatibilité psycopg async sur Windows ───────────────────────────────────
+# Python 3.8+ utilise ProactorEventLoop par défaut sur Windows.
+# psycopg v3 async requiert SelectorEventLoop.
+# Uvicorn avec --loop asyncio gère cela normalement, mais avec Python 3.14
+# sur Windows il faut forcer la politique avant tout import asyncio.
+if sys.platform == "win32":
+    import asyncio
+    asyncio.set_event_loop_policy(asyncio.WindowsSelectorEventLoopPolicy())
 
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware

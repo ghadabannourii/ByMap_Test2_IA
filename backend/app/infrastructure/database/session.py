@@ -8,21 +8,25 @@ Responsabilités :
 - Exposer init_db() — crée les tables si elles n'existent pas (dev/test).
 - Exposer close_db() — ferme l'engine proprement à l'arrêt.
 
-Pourquoi async ?
-SQLite classique (synchrone) bloquerait le thread Uvicorn pendant chaque
-requête SQL. aiosqlite exécute les requêtes dans un thread séparé via
-l'API async, laissant la boucle d'événements libres pour d'autres requêtes.
+Drivers supportés :
+- SQLite   : sqlite+aiosqlite:///:memory: (tests) ou sqlite+aiosqlite:///./db.sqlite
+- PostgreSQL : postgresql+psycopg://user:pass@host:5432/db
 
 Architecture SQLAlchemy 2 async :
     create_async_engine()  →  AsyncEngine
     async_sessionmaker()   →  factory d'AsyncSession
     AsyncSession           →  contexte d'une requête HTTP
+
+Pool de connexions :
+    SQLite   → NullPool recommandé (pas de pool, connexions courtes)
+    PostgreSQL → AsyncAdaptedQueuePool (défaut, pool géré automatiquement)
 """
 
 from __future__ import annotations
 
 import logging
 
+from sqlalchemy.pool import NullPool, StaticPool
 from sqlalchemy.ext.asyncio import (
     AsyncEngine,
     AsyncSession,
@@ -36,9 +40,6 @@ from app.infrastructure.database.base import Base
 logger = logging.getLogger(__name__)
 
 # ── Engine ────────────────────────────────────────────────────────────────────
-# L'engine est créé une seule fois au démarrage de l'application.
-# echo=True en développement affiche les requêtes SQL dans les logs
-# (désactivé en production pour éviter de polluer les logs).
 
 _engine: AsyncEngine | None = None
 
@@ -47,23 +48,63 @@ def get_engine() -> AsyncEngine:
     """
     Retourne l'engine async, en le créant si nécessaire (lazy init).
 
-    L'engine encapsule le pool de connexions.
-    Pour SQLite : pool_pre_ping vérifie que la connexion est vivante.
-    check_same_thread=False est requis pour SQLite en mode async.
+    Comportement selon le driver détecté dans DATABASE_URL :
+
+    SQLite en mémoire (sqlite+aiosqlite:///:memory:) — tests :
+        - StaticPool : toutes les opérations partagent la MÊME connexion.
+          Obligatoire pour SQLite en mémoire car chaque nouvelle connexion
+          crée une base vide indépendante. Sans StaticPool, init_db() crée
+          les tables sur une connexion qui disparaît aussitôt.
+        - check_same_thread=False requis (aiosqlite + threads multiples)
+
+    SQLite fichier (sqlite+aiosqlite:///./db.sqlite) — dev local :
+        - NullPool : pas de pool persistant, convient pour une base fichier
+          où les connexions sont bon marché.
+        - check_same_thread=False requis
+
+    PostgreSQL (postgresql+psycopg://...) — production :
+        - Pas de connect_args spéciaux — psycopg3 gère le threading nativement
+        - AsyncAdaptedQueuePool (défaut create_async_engine) : pool managé,
+          5 connexions par défaut, 10 en débordement
+        - pool_pre_ping=True : vérifie la connexion avant usage (important
+          sur Render/cloud où les connexions inactives sont fermées)
     """
     global _engine
     if _engine is None:
-        connect_args = {}
-        if "sqlite" in settings.database_url:
-            connect_args["check_same_thread"] = False
+        url = settings.database_url
+        is_sqlite = "sqlite" in url
+        is_memory = ":memory:" in url
 
-        _engine = create_async_engine(
-            settings.database_url,
-            echo=settings.is_development,
-            connect_args=connect_args,
-            pool_pre_ping=True,
+        if is_sqlite and is_memory:
+            # SQLite en mémoire : StaticPool (une seule connexion partagée)
+            _engine = create_async_engine(
+                url,
+                echo=settings.is_development,
+                connect_args={"check_same_thread": False},
+                poolclass=StaticPool,
+            )
+        elif is_sqlite:
+            # SQLite fichier : NullPool
+            _engine = create_async_engine(
+                url,
+                echo=settings.is_development,
+                connect_args={"check_same_thread": False},
+                poolclass=NullPool,
+            )
+        else:
+            # PostgreSQL (psycopg3) : pool async par défaut, pre_ping activé
+            _engine = create_async_engine(
+                url,
+                echo=settings.is_development,
+                pool_pre_ping=True,
+            )
+
+        logger.info(
+            "Database engine créé — driver=%s pool=%s url=%s",
+            _engine.dialect.driver,
+            type(_engine.pool).__name__,
+            _mask_url(url),
         )
-        logger.info("Database engine créé — url=%s", _mask_url(settings.database_url))
     return _engine
 
 

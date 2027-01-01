@@ -11,20 +11,19 @@ Pourquoi deux objets séparés (modèle + entité) ?
 - Le repository fait la traduction entre les deux.
 
 Stratégie de stockage des données complexes :
-- products, conditions  → JSON stocké en TEXT (SQLite ne supporte pas JSON natif)
-- history               → JSON stocké en TEXT (liste d'objets {label, date})
-- warnings              → JSON stocké en TEXT (liste de strings)
-- price                 → REAL (float SQLite)
-- dates                 → TEXT au format ISO 8601 ("2027-02-01")
-- timestamps            → TEXT ISO 8601 avec timezone UTC
-
-Cette approche (JSON en TEXT) est suffisante pour SQLite.
-Lors de la migration vers PostgreSQL, on pourra utiliser le type JSONB natif.
+- products, conditions, warnings, history → type JSON SQLAlchemy (sa.JSON)
+  - Sur SQLite  : stocké comme TEXT, SQLAlchemy sérialise/désérialise automatiquement
+  - Sur PostgreSQL : stocké comme JSON natif
+  - Si JSONB PostgreSQL est nécessaire pour les performances (indexation, requêtes
+    jsonpath), utiliser explicitement postgresql.JSONB — pas fait ici car hors scope.
+- price      → REAL (float)
+- dates      → TEXT au format ISO 8601 ("2027-02-01")
+- timestamps → TEXT ISO 8601 avec timezone UTC
 """
 
 from __future__ import annotations
 
-from sqlalchemy import Index, String, Text
+from sqlalchemy import Index, JSON, String, Text
 from sqlalchemy.orm import Mapped, mapped_column
 
 from app.infrastructure.database.base import Base
@@ -55,14 +54,14 @@ class OfferModel(Base):
 
     # ── Offre structurée ──────────────────────────────────────────────────────
     offer_title: Mapped[str] = mapped_column(String(200), nullable=False)
-    offer_products: Mapped[str] = mapped_column(Text, nullable=False, default="[]")
+    offer_products: Mapped[list] = mapped_column(JSON, nullable=False, default=list)
     """JSON array : ["Pizza thon", "Pizza 4 fromages"]"""
     offer_price: Mapped[float | None] = mapped_column(nullable=True)
     offer_discount: Mapped[str | None] = mapped_column(String(200), nullable=True)
     offer_start_date: Mapped[str | None] = mapped_column(String(10), nullable=True)
     """ISO 8601 date : "2027-02-01" ou NULL"""
     offer_end_date: Mapped[str | None] = mapped_column(String(10), nullable=True)
-    offer_conditions: Mapped[str] = mapped_column(Text, nullable=False, default="[]")
+    offer_conditions: Mapped[list] = mapped_column(JSON, nullable=False, default=list)
     """JSON array : ["Sur présentation du flyer"]"""
 
     # ── Publications multilingues ─────────────────────────────────────────────
@@ -71,7 +70,7 @@ class OfferModel(Base):
     publication_derja: Mapped[str] = mapped_column(Text, nullable=False)
 
     # ── Guardrails ────────────────────────────────────────────────────────────
-    warnings: Mapped[str] = mapped_column(Text, nullable=False, default="[]")
+    warnings: Mapped[list] = mapped_column(JSON, nullable=False, default=list)
     """JSON array de messages d'avertissement."""
 
     # ── Statut ────────────────────────────────────────────────────────────────
@@ -81,7 +80,7 @@ class OfferModel(Base):
     """Valeur string de OfferStatus : 'draft' | 'pending_review' | 'approved'."""
 
     # ── Historique ────────────────────────────────────────────────────────────
-    history: Mapped[str] = mapped_column(Text, nullable=False, default="[]")
+    history: Mapped[list] = mapped_column(JSON, nullable=False, default=list)
     """JSON array : [{"label": "Offre générée", "date": "2027-01-01T..."}]"""
 
     # ── Timestamps ────────────────────────────────────────────────────────────
