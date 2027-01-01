@@ -292,7 +292,7 @@ class Offer:
 
         # Superlatifs absolus
         if re.search(
-            r"\b(meilleur|imbattable|garanti|100\s*%|n°\s*1|leader)\b",
+            r"\b(meilleur|imbattable|garanti[tes]*|100\s*%|n°\s*1|leader)\b",
             full_text,
             re.IGNORECASE,
         ):
@@ -302,7 +302,7 @@ class Offer:
             )
 
         # "Gratuit" avec achat requis
-        if re.search(r"\bgratui[st]\b", full_text, re.IGNORECASE) and re.search(
+        if re.search(r"\bgratuie?[st]?\w*\b", full_text, re.IGNORECASE) and re.search(
             r"\bachet\w+|\bcommand\w+|\bpour\b", full_text, re.IGNORECASE
         ):
             warnings.append(
