@@ -39,7 +39,19 @@ class Settings(BaseSettings):
     )
 
     # ── Base de données ───────────────────────────────────────────────────────
-    database_url: str = "sqlite+aiosqlite:///./copilot_pro.db"
+    database_url: str = "postgresql+psycopg://postgres:postgres@localhost:5432/copilot_pro"
+
+    @field_validator("database_url", mode="before")
+    @classmethod
+    def normalize_database_url(cls, v: str) -> str:
+        """
+        Render injecte DATABASE_URL sous la forme postgresql://...
+        SQLAlchemy async avec psycopg3 requiert postgresql+psycopg://...
+        Cette conversion est automatique et transparente.
+        """
+        if isinstance(v, str) and v.startswith("postgresql://"):
+            return v.replace("postgresql://", "postgresql+psycopg://", 1)
+        return v
 
     # ── Fournisseur LLM ───────────────────────────────────────────────────────
     llm_provider: Literal["groq", "ollama", "stub"] = "groq"
