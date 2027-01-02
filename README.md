@@ -1,11 +1,11 @@
-# Copilot Pro — Assistant IA pour commerçants tunisiens
+# Copilot Pro â€” Assistant IA pour commerÃ§ants tunisiens
 
-> **Projet de sélection PFE 2027 — ByMap IA-02**  
-> Un commerçant décrit son offre en quelques mots. Le système génère automatiquement une offre structurée et trois publications prêtes à partager (français, arabe, derja tunisien), que le commerçant relit, corrige et valide avant toute diffusion.
+> **Projet de sÃ©lection PFE 2027 â€” ByMap IA-02**
+> Un commerÃ§ant dÃ©crit son offre en quelques mots. Le systÃ¨me gÃ©nÃ¨re automatiquement une offre structurÃ©e et trois publications prÃªtes Ã  partager (franÃ§ais, arabe, derja tunisien), que le commerÃ§ant relit, corrige et valide avant toute diffusion.
 
 ---
 
-## Liens de déploiement
+## Liens de dÃ©ploiement
 
 | Service | URL |
 |---|---|
@@ -14,56 +14,56 @@
 | **API Docs (Swagger)** | https://copilot-pro-api.onrender.com/docs |
 | **Health check** | https://copilot-pro-api.onrender.com/health |
 
-> ?? Le backend tourne sur Render (plan gratuit) — le premier appel peut prendre 30-50s si l'instance est en veille.
+> Le backend tourne sur Render (plan gratuit) â€” le premier appel peut prendre 30-50s si l'instance est en veille.
 
 ---
 
-## Aperçu de l'application
+## AperÃ§u de l'application
 
 ### Tableau de bord
 ![Tableau de bord](docs/captures/img1.png)
 
-### Formulaire de création d'offre
-Le commerçant saisit le nom de son commerce, sa catégorie, sa ville et décrit sa promotion en langage naturel.
+### Formulaire de crÃ©ation d'offre
+Le commerÃ§ant saisit le nom de son commerce, sa catÃ©gorie, sa ville et dÃ©crit sa promotion en langage naturel.
 
-![Formulaire de création](docs/captures/img2.png)
+![Formulaire de crÃ©ation](docs/captures/img2.png)
 
 ### Liste des offres avec filtres et statuts
-Toutes les offres générées, filtrables par statut (Brouillon, À valider, Validée).
+Toutes les offres gÃ©nÃ©rÃ©es, filtrables par statut (Brouillon, Ã€ valider, ValidÃ©e).
 
 ![Liste des offres](docs/captures/img3.png)
 
-### Détail d'une offre avec historique
-Chaque offre affiche ses informations structurées et la trace complète des actions (génération, modification, validation).
+### DÃ©tail d'une offre avec historique
+Chaque offre affiche ses informations structurÃ©es et la trace complÃ¨te des actions (gÃ©nÃ©ration, modification, validation).
 
-![Détail offre](docs/captures/img4.png)
+![DÃ©tail offre](docs/captures/img4.png)
 
-### Publication en français
-![Publication française](docs/captures/img5.png)
+### Publication en franÃ§ais
+![Publication franÃ§aise](docs/captures/img5.png)
 
 ### Publication en arabe (RTL)
 ![Publication arabe](docs/captures/img6.png)
 
-### Publication en Derja tunisien (???? ?????)
-La Derja est rédigée en alphabet arabe — comme un commerçant tunisien écrirait sur Facebook ou WhatsApp.
+### Publication en Derja tunisien (Ø­Ø±ÙˆÙ Ø¹Ø±Ø¨ÙŠØ©)
+La Derja est rÃ©digÃ©e en alphabet arabe â€” comme un commerÃ§ant tunisien Ã©crirait sur Facebook ou WhatsApp.
 
 ![Publication Derja](docs/captures/img7.png)
 
 ---
 
-## Fonctionnalités
+## FonctionnalitÃ©s
 
-| Fonctionnalité | Description |
+| FonctionnalitÃ© | Description |
 |---|---|
-| **Génération IA** | Extraction structurée depuis une description naturelle via Groq |
-| **Multilingue** | Publications français / arabe RTL / derja tunisien en alphabet arabe |
-| **Guardrails** | Détection superlatifs absolus, "gratuit" ambigu, contradictions de dates |
-| **Workflow** | `draft ? pending_review ? approved` — jamais approuvé automatiquement |
-| **Validation humaine** | Le commerçant révise, modifie et approuve explicitement |
-| **Champs manquants** | Signalés comme "à compléter", jamais inventés par le modèle |
-| **Persistance** | PostgreSQL (production Render) / SQLite en mémoire (tests) |
-| **Tests** | 134 tests Pytest (93 unitaires + 41 intégration) |
-| **CI/CD** | GitHub Actions — tests automatiques à chaque push |
+| **GÃ©nÃ©ration IA** | Extraction structurÃ©e depuis une description naturelle via Groq |
+| **Multilingue** | Publications franÃ§ais / arabe RTL / derja tunisien en alphabet arabe |
+| **Guardrails** | DÃ©tection superlatifs absolus, "gratuit" ambigu, contradictions de dates |
+| **Workflow** | `draft â†’ pending_review â†’ approved` â€” jamais approuvÃ© automatiquement |
+| **Validation humaine** | Le commerÃ§ant rÃ©vise, modifie et approuve explicitement |
+| **Champs manquants** | SignalÃ©s comme "Ã  complÃ©ter", jamais inventÃ©s par le modÃ¨le |
+| **Persistance** | PostgreSQL (production Render) / SQLite en mÃ©moire (tests) |
+| **Tests** | 134 tests Pytest (93 unitaires + 41 intÃ©gration) |
+| **CI/CD** | GitHub Actions â€” tests automatiques Ã  chaque push |
 
 ---
 
@@ -71,23 +71,23 @@ La Derja est rédigée en alphabet arabe — comme un commerçant tunisien écrirait s
 
 ```
 +-----------------------------------------------------+
-¦                  PRÉSENTATION                        ¦
-¦  FastAPI routers · Pydantic schemas · DI · Handlers  ¦
-+-----------------------------------------------------+
-                       ¦
-+----------------------?------------------------------+
-¦                  APPLICATION                         ¦
-¦   Use Cases · DTOs · ILLMProvider · IOfferRepository ¦
-+-----------------------------------------------------+
-                       ¦
-+----------------------?------------------------------+
-¦                    DOMAINE                           ¦
-¦  Entités · Enums · Règles métier · Zéro dépendance   ¦
-+-----------------------------------------------------+
-                       ¦
-+----------------------?------------------------------+
-¦                INFRASTRUCTURE                        ¦
-¦   SQLAlchemy · psycopg3 · GroqProvider · Ollama      ¦
+|                  PRÃ‰SENTATION                       |
+|  FastAPI routers, Pydantic schemas, DI, Handlers    |
++----------------------+------------------------------+
+                       |
++----------------------v------------------------------+
+|                  APPLICATION                        |
+|   Use Cases, DTOs, ILLMProvider, IOfferRepository   |
++----------------------+------------------------------+
+                       |
++----------------------v------------------------------+
+|                    DOMAINE                          |
+|  EntitÃ©s, Enums, RÃ¨gles mÃ©tier, zÃ©ro dÃ©pendance     |
++----------------------+------------------------------+
+                       |
++----------------------v------------------------------+
+|                INFRASTRUCTURE                       |
+|   SQLAlchemy, psycopg3, GroqProvider, Ollama        |
 +-----------------------------------------------------+
 ```
 
@@ -97,15 +97,15 @@ La Derja est rédigée en alphabet arabe — comme un commerçant tunisien écrirait s
 |---|---|
 | **Frontend** | React 18, TypeScript, TanStack Start (SSR), Tailwind CSS, shadcn/ui |
 | **Backend** | Python 3.14, FastAPI, Pydantic v2, SQLAlchemy 2 async |
-| **Base de données** | PostgreSQL 16 (prod) / SQLite en mémoire (tests) |
-| **Driver DB** | psycopg v3 — async natif, compatible `create_async_engine` |
-| **Migrations** | Alembic (versionnées, async) |
-| **LLM** | Groq API — `qwen/qwen3.8-27b` |
-| **Fallback LLM** | Ollama (inférence locale) |
+| **Base de donnÃ©es** | PostgreSQL 16 (prod) / SQLite en mÃ©moire (tests) |
+| **Driver DB** | psycopg v3 â€” async natif, compatible `create_async_engine` |
+| **Migrations** | Alembic (versionnÃ©es, async) |
+| **LLM** | Groq API â€” `qwen/qwen3.8-27b` |
+| **Fallback LLM** | Ollama (infÃ©rence locale) |
 | **Client HTTP** | HTTPX async |
 | **Tests** | Pytest + pytest-asyncio |
 | **CI/CD** | GitHub Actions |
-| **Déploiement** | Backend ? Render / Frontend ? Vercel |
+| **DÃ©ploiement** | Backend â†’ Render / Frontend â†’ Vercel |
 
 ---
 
@@ -113,87 +113,86 @@ La Derja est rédigée en alphabet arabe — comme un commerçant tunisien écrirait s
 
 ```
 ByMap_Test2/
-+-- frontend/                         ? Application React (TanStack Start SSR)
-¦   +-- src/
-¦       +-- features/offers/
-¦       ¦   +-- services/
-¦       ¦   ¦   +-- api.ts            ? Repository HTTP (remplace les mocks)
-¦       ¦   ¦   +-- mock.ts           ? Repository in-memory (mode démo)
-¦       ¦   ¦   +-- provider.tsx      ? Context React — sélection mock/API
-¦       ¦   +-- types/index.ts        ? Contrat TypeScript = contrat API
-¦       +-- lib/
-¦           +-- api-client.ts         ? Client HTTP centralisé (ApiError, fetch)
-¦
-+-- backend/
-¦   +-- app/
-¦   ¦   +-- main.py                   ? Entrée FastAPI + lifespan + CORS
-¦   ¦   +-- core/                     ? Config (pydantic-settings), exceptions, logging
-¦   ¦   +-- domain/                   ? Entités, enums, règles métier pures
-¦   ¦   ¦   +-- entities/offer.py     ? Offer, GeneratedOffer, Publications, History
-¦   ¦   ¦   +-- enums/offer_status.py ? Machine d'états DRAFT?PENDING?APPROVED
-¦   ¦   ¦   +-- exceptions/           ? OfferNotFoundError, CannotApproveError…
-¦   ¦   ¦   +-- repositories/         ? IOfferRepository (interface abstraite)
-¦   ¦   +-- application/              ? Use cases, DTOs, interfaces
-¦   ¦   ¦   +-- dto/offer_dto.py      ? DTOs entrée/sortie (dataclasses Python)
-¦   ¦   ¦   +-- interfaces/           ? ILLMProvider (interface abstraite)
-¦   ¦   ¦   +-- use_cases/            ? generate, update, approve, get
-¦   ¦   +-- infrastructure/           ? SQLAlchemy, psycopg, Groq, Ollama
-¦   ¦   ¦   +-- database/             ? Base, session, OfferModel
-¦   ¦   ¦   +-- repositories/         ? SQLAlchemyOfferRepository
-¦   ¦   ¦   +-- ai/
-¦   ¦   ¦       +-- providers/        ? GroqProvider, OllamaProvider, StubProvider
-¦   ¦   ¦       +-- prompts/          ? Fichiers texte versionnés (system + user)
-¦   ¦   +-- presentation/             ? Routers, schemas Pydantic, DI, handlers
-¦   +-- tests/
-¦   ¦   +-- conftest.py               ? Fixtures partagées (SQLite mémoire, stub LLM)
-¦   ¦   +-- unit/                     ? 93 tests (domaine, guardrails, parsers LLM)
-¦   ¦   +-- integration/              ? 41 tests (5 endpoints REST complets)
-¦   +-- evaluation/
-¦   ¦   +-- datasets/requests.json    ? 20 requêtes, 10 boutiques fictives
-¦   ¦   +-- scripts/run_evaluation.py ? Script de mesure automatique
-¦   ¦   +-- results/report.md         ? Résultats réels (non fabriqués)
-¦   +-- alembic/                      ? Migrations versionnées
-¦   +-- run.py                        ? Point d'entrée Windows (SelectorEventLoop)
-¦   +-- pytest.ini                    ? Configuration tests (asyncio_mode=auto)
-¦
-+-- .github/workflows/ci.yml          ? CI GitHub Actions
+â”œâ”€â”€ frontend/                         â† Application React (TanStack Start SSR)
+â”‚   â””â”€â”€ src/
+â”‚       â”œâ”€â”€ features/offers/services/
+â”‚       â”‚   â”œâ”€â”€ api.ts                â† Repository HTTP (remplace les mocks)
+â”‚       â”‚   â”œâ”€â”€ mock.ts               â† Repository in-memory (mode dÃ©mo)
+â”‚       â”‚   â””â”€â”€ provider.tsx          â† Context React â€” sÃ©lection mock/API
+â”‚       â””â”€â”€ lib/
+â”‚           â””â”€â”€ api-client.ts         â† Client HTTP centralisÃ©
+â”‚
+â”œâ”€â”€ backend/
+â”‚   â”œâ”€â”€ app/
+â”‚   â”‚   â”œâ”€â”€ main.py                   â† EntrÃ©e FastAPI + lifespan + CORS
+â”‚   â”‚   â”œâ”€â”€ core/                     â† Config, exceptions, logging
+â”‚   â”‚   â”œâ”€â”€ domain/                   â† EntitÃ©s, enums, rÃ¨gles mÃ©tier pures
+â”‚   â”‚   â”‚   â”œâ”€â”€ entities/offer.py     â† Offer, GeneratedOffer, Publications
+â”‚   â”‚   â”‚   â”œâ”€â”€ enums/offer_status.py â† Machine d'Ã©tats DRAFTâ†’PENDINGâ†’APPROVED
+â”‚   â”‚   â”‚   â”œâ”€â”€ exceptions/           â† OfferNotFoundError, CannotApproveError
+â”‚   â”‚   â”‚   â””â”€â”€ repositories/         â† IOfferRepository (interface abstraite)
+â”‚   â”‚   â”œâ”€â”€ application/              â† Use cases, DTOs, interfaces
+â”‚   â”‚   â”‚   â”œâ”€â”€ dto/offer_dto.py      â† DTOs entrÃ©e/sortie
+â”‚   â”‚   â”‚   â”œâ”€â”€ interfaces/           â† ILLMProvider (interface abstraite)
+â”‚   â”‚   â”‚   â””â”€â”€ use_cases/            â† generate, update, approve, get
+â”‚   â”‚   â”œâ”€â”€ infrastructure/           â† SQLAlchemy, psycopg, Groq, Ollama
+â”‚   â”‚   â”‚   â”œâ”€â”€ database/             â† Base, session, OfferModel
+â”‚   â”‚   â”‚   â”œâ”€â”€ repositories/         â† SQLAlchemyOfferRepository
+â”‚   â”‚   â”‚   â””â”€â”€ ai/
+â”‚   â”‚   â”‚       â”œâ”€â”€ providers/        â† GroqProvider, OllamaProvider, StubProvider
+â”‚   â”‚   â”‚       â””â”€â”€ prompts/          â† Fichiers texte versionnÃ©s (system + user)
+â”‚   â”‚   â””â”€â”€ presentation/             â† Routers, schemas Pydantic, DI, handlers
+â”‚   â”œâ”€â”€ tests/
+â”‚   â”‚   â”œâ”€â”€ conftest.py               â† Fixtures partagÃ©es
+â”‚   â”‚   â”œâ”€â”€ unit/                     â† 93 tests unitaires
+â”‚   â”‚   â””â”€â”€ integration/              â† 41 tests d'intÃ©gration
+â”‚   â”œâ”€â”€ evaluation/
+â”‚   â”‚   â”œâ”€â”€ datasets/requests.json    â† 20 requÃªtes, 10 boutiques fictives
+â”‚   â”‚   â”œâ”€â”€ scripts/run_evaluation.py â† Script de mesure automatique
+â”‚   â”‚   â””â”€â”€ results/report.md         â† RÃ©sultats rÃ©els
+â”‚   â”œâ”€â”€ alembic/                      â† Migrations versionnÃ©es
+â”‚   â””â”€â”€ run.py                        â† Point d'entrÃ©e Windows
+â”‚
+â”œâ”€â”€ docs/captures/                    â† Captures d'Ã©cran du parcours
+â””â”€â”€ .github/workflows/ci.yml          â† CI GitHub Actions
 ```
 
 ---
 
 ## Installation locale
 
-### Prérequis
+### PrÃ©requis
+
 - Python 3.10+
 - Node.js 18+ ou [Bun](https://bun.sh)
-- Clé API Groq gratuite sur [console.groq.com](https://console.groq.com)
-- PostgreSQL 16 (optionnel — SQLite par défaut en dev)
+- ClÃ© API Groq gratuite sur [console.groq.com](https://console.groq.com)
+- PostgreSQL 16 (optionnel â€” SQLite par dÃ©faut en dev)
 
 ### Backend
 
 ```bash
 cd backend
 
-# Créer l'environnement virtuel
+# CrÃ©er l'environnement virtuel
 python -m venv .venv
 
 # Activer
 .venv\Scripts\activate        # Windows
 source .venv/bin/activate     # macOS / Linux
 
-# Installer les dépendances
+# Installer les dÃ©pendances
 pip install -r requirements.txt
 
 # Configurer l'environnement
 cp .env.example .env
-# Éditer .env : renseigner GROQ_API_KEY
+# Editer .env : renseigner GROQ_API_KEY
 
-# Appliquer les migrations (SQLite par défaut)
+# Appliquer les migrations
 alembic upgrade head
 
-# Démarrer
-python run.py                 # Windows (PostgreSQL ou SQLite)
-uvicorn app.main:app --reload # Linux / macOS
+# DÃ©marrer
+python run.py                  # Windows
+uvicorn app.main:app --reload  # Linux / macOS
 ```
 
 ### Frontend
@@ -204,8 +203,7 @@ bun install
 bun run dev
 ```
 
-Le frontend sera disponible sur `http://localhost:3000`.  
-L'API sera disponible sur `http://localhost:8000`.
+Frontend disponible sur `http://localhost:3000` â€” API sur `http://localhost:8000`.
 
 ---
 
@@ -217,10 +215,10 @@ L'API sera disponible sur `http://localhost:8000`.
 APP_ENV=development
 APP_DEBUG=true
 
-# SQLite (développement local, aucune installation requise)
+# SQLite (dÃ©veloppement local, aucune installation requise)
 DATABASE_URL=sqlite+aiosqlite:///./copilot_pro.db
 
-# PostgreSQL (si installé localement)
+# PostgreSQL (si installÃ© localement)
 # DATABASE_URL=postgresql+psycopg://postgres:postgres@localhost:5432/copilot_pro
 
 # Fournisseur LLM : groq | ollama | stub
@@ -236,7 +234,7 @@ CORS_ORIGINS=["http://localhost:3000","http://localhost:5173"]
 
 ```env
 VITE_API_URL=http://localhost:8000
-VITE_USE_MOCK_API=false    # true = mode démo sans backend
+VITE_USE_MOCK_API=false
 ```
 
 ---
@@ -247,12 +245,12 @@ Documentation interactive : **https://copilot-pro-api.onrender.com/docs**
 
 ### Endpoints
 
-| Méthode | Route | Description | Code succès |
+| MÃ©thode | Route | Description | Code |
 |---|---|---|---|
 | `GET` | `/health` | Statut du serveur | 200 |
-| `POST` | `/api/v1/offers` | Générer une offre via l'IA | 201 |
-| `GET` | `/api/v1/offers` | Lister les offres (paginé, filtrable) | 200 |
-| `GET` | `/api/v1/offers/{id}` | Récupérer une offre par ID | 200 |
+| `POST` | `/api/v1/offers` | GÃ©nÃ©rer une offre via l'IA | 201 |
+| `GET` | `/api/v1/offers` | Lister les offres (paginÃ©, filtrable) | 200 |
+| `GET` | `/api/v1/offers/{id}` | RÃ©cupÃ©rer une offre par ID | 200 |
 | `PATCH` | `/api/v1/offers/{id}` | Modifier une offre (patch partiel) | 200 |
 | `POST` | `/api/v1/offers/{id}/approve` | Approuver une offre | 200 |
 
@@ -260,14 +258,14 @@ Documentation interactive : **https://copilot-pro-api.onrender.com/docs**
 
 | Code | Signification |
 |---|---|
-| `201` | Offre créée |
-| `200` | Succès |
+| `201` | Offre crÃ©Ã©e |
+| `200` | SuccÃ¨s |
 | `404` | Offre introuvable |
-| `409` | Conflit (ex: approbation impossible — champs manquants) |
-| `422` | Données invalides (validation Pydantic) |
+| `409` | Conflit â€” conditions d'approbation non remplies |
+| `422` | DonnÃ©es invalides (validation Pydantic) |
 | `502` | Erreur du service LLM (timeout, JSON invalide) |
 
-### Exemple de requête
+### Exemple de requÃªte
 
 ```bash
 curl -X POST https://copilot-pro-api.onrender.com/api/v1/offers \
@@ -276,11 +274,11 @@ curl -X POST https://copilot-pro-api.onrender.com/api/v1/offers \
     "business_name": "Pizza House",
     "category": "Pizzeria",
     "city": "Tunis",
-    "description": "Pizza thon 12 DT, 2 achetées 1 offerte ce week-end du 14 au 16 février 2027."
+    "description": "Pizza thon 12 DT, 2 achetees 1 offerte ce week-end du 14 au 16 fevrier 2027."
   }'
 ```
 
-### Réponse (201 Created)
+### RÃ©ponse (201 Created)
 
 ```json
 {
@@ -288,22 +286,22 @@ curl -X POST https://copilot-pro-api.onrender.com/api/v1/offers \
   "status": "pending_review",
   "business": { "business_name": "Pizza House", "category": "Pizzeria", "city": "Tunis" },
   "offer": {
-    "title": "Pizza thon : 2 achetées, 1 offerte",
+    "title": "Pizza thon : 2 achetees, 1 offerte",
     "products": ["Pizza thon"],
     "price": 12.0,
-    "discount": "2 achetées, 1 offerte",
+    "discount": "2 achetees, 1 offerte",
     "start_date": "2027-02-14",
     "end_date": "2027-02-16",
     "conditions": []
   },
   "publications": {
-    "fr": "?? Offre spéciale chez Pizza House !...",
-    "ar": "?? ??? ??? ?? ????? ???? !...",
-    "derja": "?? ??? ??? ??? ????? ???? !..."
+    "fr": "Offre speciale chez Pizza House !...",
+    "ar": "Ø¹Ø±Ø¶ Ø®Ø§Øµ ÙÙŠ Ø¨ÙŠØªØ²Ø§ Ù‡Ø§ÙˆØ³ !...",
+    "derja": "Ø¹Ø±Ø¶ Ø®Ø§Øµ Ø¹Ù†Ø¯ Ø¨ÙŠØªØ²Ø§ Ù‡Ø§ÙˆØ³ !..."
   },
   "missing_fields": ["conditions"],
   "warnings": [],
-  "history": [{ "label": "Offre générée par l'IA", "date": "2027-01-02T..." }]
+  "history": [{ "label": "Offre generee par l'IA", "date": "2027-01-02T..." }]
 }
 ```
 
@@ -314,106 +312,97 @@ curl -X POST https://copilot-pro-api.onrender.com/api/v1/offers \
 ```bash
 cd backend
 
-# Suite complète (134 tests)
+# Suite complÃ¨te (134 tests)
 python -m pytest
 
 # Unitaires uniquement
 python -m pytest tests/unit/ -v
 
-# Intégration uniquement
+# IntÃ©gration uniquement
 python -m pytest tests/integration/ -v
 ```
 
-### Résultats
+### RÃ©sultats
 
 ```
 134 passed in 2.45s
-  93 tests unitaires  — domaine, guardrails, parsers LLM, machine d'états
-  41 tests intégration — 5 endpoints REST, codes HTTP, persistance SQLite mémoire
+  93 tests unitaires  â€” domaine, guardrails, parsers LLM, machine d'etats
+  41 tests integration â€” 5 endpoints REST, codes HTTP, persistance SQLite memoire
 ```
-
-Les tests d'intégration utilisent une base SQLite en mémoire et le `StubLLMProvider` — aucun appel réseau, aucune dépendance externe.
 
 ---
 
 ## Guardrails
 
-Le système détecte automatiquement les formulations problématiques :
-
-| Type | Exemple détecté | Comportement |
+| Type | Exemple dÃ©tectÃ© | Comportement |
 |---|---|---|
-| Superlatif absolu | "Le meilleur café de Tunis", "Prix imbattable garanti" | Avertissement affiché |
-| Gratuit ambigu | "Café gratuit pour tout achat de 20 DT" | Avertissement affiché |
-| Contradiction de dates | Date de fin < date de début | Avertissement affiché |
-| Champs manquants | Prix, dates, produits absents | Marqués "à compléter" |
+| Superlatif absolu | "Le meilleur cafÃ© de Tunis", "Prix imbattable garanti" | Avertissement affichÃ© |
+| Gratuit ambigu | "CafÃ© gratuit pour tout achat de 20 DT" | Avertissement affichÃ© |
+| Contradiction de dates | Date de fin < date de dÃ©but | Avertissement affichÃ© |
+| Champs manquants | Prix, dates, produits absents | MarquÃ©s "Ã  complÃ©ter" |
 
-**Une offre avec avertissements actifs ne peut pas être approuvée.** Le commerçant doit les corriger d'abord.
+Une offre avec avertissements actifs ne peut pas Ãªtre approuvÃ©e â€” le commerÃ§ant doit les corriger d'abord.
 
 ---
 
-## Évaluation
+## Ã‰valuation
 
 ```bash
 cd backend
+python run.py  # dÃ©marrer le backend d'abord
 
-# Démarrer le backend d'abord
-python run.py
-
-# Dans un autre terminal
+# autre terminal
 python -m evaluation.scripts.run_evaluation
 ```
 
-### Résultats réels (appels Groq — non fabriqués)
+### RÃ©sultats rÃ©els (appels Groq â€” non fabriquÃ©s)
 
-| Métrique | Valeur |
+| MÃ©trique | Valeur |
 |---|---|
-| Requêtes traitées | 11/20 (rate limit Groq compte gratuit) |
+| RequÃªtes traitÃ©es | 11/20 (rate limit Groq compte gratuit) |
 | Extraction correcte (prix, remise, dates) | **84.6%** |
-| Détection guardrails | **75.0%** |
-| Taux d'hallucination (prix inventé sans base) | **0.0%** |
-| Temps de réponse moyen | **3.0s** |
-| Coût estimé par offre | **$0.0002** |
-
-> Les 9 requêtes échouées sont dues au rate limit Groq sur compte gratuit (erreur 502). Les métriques portent sur les 11 requêtes réellement traitées.
+| DÃ©tection guardrails | **75.0%** |
+| Taux d'hallucination | **0.0%** |
+| Temps de rÃ©ponse moyen | **3.0s** |
+| CoÃ»t estimÃ© par offre | **$0.0002** |
 
 Rapport complet : `backend/evaluation/results/report.md`
 
 ---
 
-## Décisions architecturales
+## DÃ©cisions architecturales
 
-### Pourquoi Clean Architecture ?
-La couche domaine (entités, règles) est indépendante de FastAPI et SQLAlchemy. On peut changer la base de données ou le framework HTTP sans modifier une seule règle métier.
+**Pourquoi Clean Architecture ?**
+La couche domaine est indÃ©pendante de FastAPI et SQLAlchemy. On peut changer la base ou le framework sans modifier une rÃ¨gle mÃ©tier.
 
-### Pourquoi HTTPX plutôt que le SDK Groq officiel ?
-Le SDK ajoute une dépendance lourde dont on n'utilise qu'un seul endpoint. HTTPX donne un contrôle total sur les timeouts et la gestion d'erreurs, avec des mocks faciles pour les tests.
+**Pourquoi HTTPX plutÃ´t que le SDK Groq ?**
+Le SDK ajoute une dÃ©pendance lourde. HTTPX donne un contrÃ´le total sur les timeouts et facilite les mocks pour les tests.
 
-### Pourquoi les prompts dans des fichiers texte ?
-Un prompt est un artefact qui évolue indépendamment du code. Le versionner dans Git permet de tracer chaque régression et de revenir sur une version stable sans redéployer le code.
+**Pourquoi les prompts dans des fichiers texte ?**
+Un prompt Ã©volue indÃ©pendamment du code. Le versionner dans Git permet de tracer les rÃ©gressions et de revenir Ã  une version stable.
 
-### Pourquoi psycopg v3 plutôt que psycopg2 ?
-psycopg2 est synchrone uniquement — incompatible avec `create_async_engine`. psycopg v3 supporte asyncio nativement et s'intègre directement avec SQLAlchemy 2 via `postgresql+psycopg://`.
+**Pourquoi psycopg v3 plutÃ´t que psycopg2 ?**
+psycopg2 est synchrone uniquement â€” incompatible avec `create_async_engine`. psycopg v3 supporte asyncio nativement.
 
-### Pourquoi SQLite en mémoire pour les tests ?
-Les tests d'intégration ne dépendent pas d'une instance PostgreSQL installée — ils tournent partout (CI/CD, machine sans PostgreSQL). La base est créée et détruite en mémoire à chaque test (isolation totale).
+**Pourquoi SQLite en mÃ©moire pour les tests ?**
+Les tests d'intÃ©gration ne dÃ©pendent pas d'une instance PostgreSQL â€” ils tournent partout, y compris en CI/CD.
 
 ---
 
 ## Limitations
 
-- Le modèle peut manquer les dates exprimées en langage naturel non-ISO (ex: "ce mercredi").
-- Les prix multiples dans une description (ex: 3 produits à des prix différents) peuvent être mal extraits.
-- Les guardrails regex peuvent manquer des formulations inhabituelles.
-- Le backend Render (plan gratuit) s'endort après 15min d'inactivité — premier appel : 30-50s.
-- Le compte Groq gratuit est soumis à un rate limit qui limite l'évaluation en série.
+- Le modÃ¨le peut manquer les dates en langage naturel non-ISO (ex: "ce mercredi").
+- Les prix multiples dans une description peuvent Ãªtre mal extraits.
+- Le backend Render (plan gratuit) s'endort aprÃ¨s 15min â€” premier appel : 30-50s.
+- Le compte Groq gratuit est soumis Ã  un rate limit (9/20 requÃªtes Ã©chouÃ©es en Ã©valuation).
 - Pas d'authentification dans cette version (hors scope IA-02).
 
 ---
 
-## Déclaration d'utilisation de l'IA
+## DÃ©claration d'utilisation de l'IA
 
 Ce projet utilise :
-- **Groq API** (`qwen/qwen3.8-27b`) pour la génération d'offres et de publications multilingues.
-- **Kiro IDE** (assistant IA de développement) pour la conception de l'architecture et l'implémentation guidée phase par phase.
+- **Groq API** (`qwen/qwen3.8-27b`) pour la gÃ©nÃ©ration d'offres et de publications multilingues.
+- **Kiro IDE** (assistant IA de dÃ©veloppement) pour la conception de l'architecture et l'implÃ©mentation guidÃ©e phase par phase.
 
-Tous les résultats d'évaluation sont obtenus par des appels réels au modèle. Aucun résultat n'a été fabriqué ou estimé manuellement.
+Tous les rÃ©sultats d'Ã©valuation sont obtenus par des appels rÃ©els au modÃ¨le. Aucun rÃ©sultat n'a Ã©tÃ© fabriquÃ© ou estimÃ© manuellement.
