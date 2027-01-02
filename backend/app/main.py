@@ -137,12 +137,23 @@ async def health_check() -> dict:
     }
 
 
-@app.get(
-    "/",
-    tags=["Monitoring"],
-    summary="Racine de l'API",
+@app.delete(
+    "/admin/reset-offers",
+    tags=["Admin"],
     include_in_schema=False,
 )
+async def reset_offers():
+    """
+    Endpoint admin temporaire — vide la table offers.
+    À supprimer après usage.
+    """
+    from app.infrastructure.database.session import get_session_factory
+    from sqlalchemy import text
+    factory = get_session_factory()
+    async with factory() as session:
+        await session.execute(text("TRUNCATE TABLE offers RESTART IDENTITY"))
+        await session.commit()
+    return {"status": "ok", "message": "Table offers vidée."}
 async def root() -> dict:
     """Redirige vers /docs pour faciliter la découverte de l'API."""
     return {
