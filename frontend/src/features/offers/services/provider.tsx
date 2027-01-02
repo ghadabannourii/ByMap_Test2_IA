@@ -57,14 +57,25 @@ export function OffersProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     if (USE_MOCK) return;
     let cancelled = false;
-    repository.getOffersMock().then((records) => {
-      if (!cancelled) {
-        setOffers(records);
-        setLoading(false);
+
+    const load = async (attempt = 1) => {
+      try {
+        const records = await repository.getOffersMock();
+        if (!cancelled) {
+          setOffers(records);
+          setLoading(false);
+        }
+      } catch {
+        // Retry une fois après 5s (cold start Render ~30s)
+        if (!cancelled && attempt < 3) {
+          setTimeout(() => load(attempt + 1), 5000);
+        } else if (!cancelled) {
+          setLoading(false);
+        }
       }
-    }).catch(() => {
-      if (!cancelled) setLoading(false);
-    });
+    };
+
+    load();
     return () => { cancelled = true; };
   }, [repository]);
   const replace = (next: OfferRecord) => {
