@@ -154,6 +154,14 @@ async def reset_offers():
         await session.execute(text("TRUNCATE TABLE offers RESTART IDENTITY"))
         await session.commit()
     return {"status": "ok", "message": "Table offers vidée."}
+
+
+@app.get(
+    "/",
+    tags=["Monitoring"],
+    summary="Racine de l'API",
+    include_in_schema=False,
+)
 async def root() -> dict:
     """Redirige vers /docs pour faciliter la découverte de l'API."""
     return {
